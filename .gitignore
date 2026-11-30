@@ -16,3 +16,7 @@ Desktop.ini
 
 # Logs
 *.log
+
+# Local Worker secrets and wrangler state
+.dev.vars
+.wrangler/

@@ -26,5 +26,5 @@ Big N Lizard is a single-page site (https://bignlizard.com/) covering upcoming g
 
 ## Optional
 
-- [Privacy Policy](https://bignlizard.com/privacy.html): The site collects no personal data; notes aggregate visit counts via Cloudflare and use of Google Search Console.
+- [Privacy Policy](https://bignlizard.com/privacy.html): The site collects no personal data beyond an email address for those who sign up for the newsletter (sent with MailerLite); notes aggregate visit counts via Cloudflare and use of Google Search Console.
 - [Sitemap](https://bignlizard.com/sitemap.xml)
