@@ -623,6 +623,34 @@
     </div>
   </section>
 
+  <!-- Newsletter signup. The form posts to the site's own Worker
+       (worker/index.js), which adds the address to MailerLite; js/main.js
+       sends it without leaving the page. No MailerLite script loads here. -->
+  <section id="newsletter" class="section newsletter-section">
+    <div class="container">
+      <div class="ledger">
+        <p class="eyebrow">Hear It First</p>
+        <h2 class="section-title">Sign the Tavern Ledger</h2>
+        <p class="ledger-lede">New games, convention dates, and fresh napkin games, sent straight to your inbox. No spam, and you can unsubscribe anytime.</p>
+        <form class="ledger-form" id="signupForm" action="/api/subscribe" method="post">
+          <label class="ledger-label" for="signupEmail">Email address</label>
+          <div class="ledger-row">
+            <input class="ledger-input" type="email" id="signupEmail" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+            <button class="btn btn-primary" type="submit">Sign Me Up</button>
+          </div>
+          <!-- Honeypot: hidden from people, irresistible to bots. Anything
+               typed here gets the signup quietly dropped. -->
+          <div class="ledger-trap" aria-hidden="true">
+            <label for="signupCompany">Leave this empty</label>
+            <input type="text" id="signupCompany" name="company" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="ledger-status" id="signupStatus" role="status" aria-live="polite"></p>
+          <p class="ledger-fine">We send it with MailerLite. See our <a href="privacy.html#newsletter">privacy policy</a> for what that means.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <section id="about" class="section about-section">
     <div class="container about-inner">
       <div class="about-text">

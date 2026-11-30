@@ -1,0 +1,18 @@
+# Files in this folder that must NOT be published as part of the website.
+# wrangler.toml serves this whole directory as static assets (directory = "."),
+# so anything not listed here is public at bignlizard.com/<path>.
+
+# Git metadata (a deploy's checkout includes it; it was being served publicly)
+.git
+.gitignore
+
+# The Worker's own source and config: deployed as code, not as files
+worker/
+wrangler.toml
+.wrangler/
+.dev.vars
+
+# Repo notes, not site content
+README.md
+IDEAD.md
+.claude/

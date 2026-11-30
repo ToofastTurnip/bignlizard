@@ -765,4 +765,45 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
+
+  // Newsletter signup (#newsletter): send the form to the Worker
+  // (worker/index.js) without leaving the page, and write its reply under
+  // the field. The browser's own required/type="email" checks run first,
+  // since "submit" only fires once they pass. Without JS the form still
+  // posts normally and the Worker answers with a plain page instead.
+  var signupForm = document.getElementById("signupForm");
+  if (signupForm && window.fetch && window.FormData) {
+    var signupStatus = document.getElementById("signupStatus");
+    var signupButton = signupForm.querySelector("button[type=submit]");
+    var showSignup = function (ok, message) {
+      signupStatus.className = "ledger-status " + (ok ? "is-ok" : "is-error");
+      signupStatus.textContent = message;
+    };
+    signupForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (signupForm.classList.contains("is-sending")) return;
+      signupForm.classList.add("is-sending");
+      signupButton.disabled = true;
+      signupStatus.className = "ledger-status";
+      signupStatus.textContent = "Sending your name to the ledger...";
+      fetch(signupForm.action, {
+        method: "POST",
+        body: new FormData(signupForm),
+        headers: { Accept: "application/json" }
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            showSignup(res.ok && data.ok, data.message);
+            if (res.ok && data.ok) signupForm.reset();
+          });
+        })
+        .catch(function () {
+          showSignup(false, "Couldn't reach the tavern. Check your connection and try again.");
+        })
+        .then(function () {
+          signupForm.classList.remove("is-sending");
+          signupButton.disabled = false;
+        });
+    });
+  }
 })();

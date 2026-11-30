@@ -2197,6 +2197,117 @@ a, button, .btn, .nav-toggle, .news-item {
 }
 
 /* ==========================================================================
+   Newsletter signup (index.html #newsletter): a page from the tavern's
+   ledger, laid on the dark bar between the news board and About.
+   ========================================================================== */
+
+.newsletter-section {
+  background: var(--color-bg);
+}
+
+.ledger {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-6);
+  background: linear-gradient(160deg, var(--color-paper) 0%, var(--color-parchment) 55%, var(--color-parchment-dim) 100%);
+  color: var(--color-ink);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px var(--color-border-light),
+    inset 0 0 70px rgba(120, 80, 30, 0.16);
+}
+.ledger .section-title { color: var(--color-ink); }
+
+.ledger-lede {
+  max-width: 56ch;
+  font-size: 1.1rem;
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-5);
+}
+
+.ledger-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+}
+
+.ledger-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* A line to sign on: pale fill with an inked rule underneath */
+.ledger-input {
+  flex: 1 1 260px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--color-ink);
+  background: rgba(255, 253, 248, 0.75);
+  border: none;
+  border-bottom: 2px solid var(--color-ink-soft);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.ledger-input::placeholder {
+  color: rgba(74, 53, 32, 0.55);
+}
+/* The site-wide gold focus ring vanishes on parchment; ember reads clearly */
+.ledger :focus-visible {
+  outline-color: var(--color-ember);
+}
+
+.ledger-row .btn { flex: 0 0 auto; }
+.ledger-form.is-sending .btn {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Kept off-screen rather than display:none, which some bots check for */
+.ledger-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ledger-status {
+  min-height: 1.6em;
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-scrawl);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+.ledger-status.is-ok { color: var(--color-forest); }
+.ledger-status.is-error { color: var(--color-ember-dark); }
+
+.ledger-fine {
+  margin: var(--space-2) 0 0;
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+}
+.ledger-fine a {
+  color: var(--color-ember-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ledger-fine a:hover { color: var(--color-ember); }
+
+@media (max-width: 720px) {
+  .ledger { padding: var(--space-5) var(--space-4); }
+  /* Field and button stacked, both full width */
+  .ledger-row { flex-direction: column; }
+  .ledger-input,
+  .ledger-row .btn { flex: none; }
+}
+
+/* ==========================================================================
    Privacy page
    ========================================================================== */
 
